@@ -1,5 +1,8 @@
-flag = "powershell -WindowStyle Hidden"
 process_flag = input("").lower()
 
-if "hidden" in process_flag:
-    print("Suspicious!")
+
+bad_words = ["hidden", "bypass", "enc"]
+
+for word in bad_words:
+    if word in process_flag:
+        print(f"Suspicious!, [{word}] Found.")
